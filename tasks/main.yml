@@ -4,14 +4,6 @@
     yum:
       pkg: "git"
       state: "present"
-  - name: "Open https and http ports in firewalld"
-    firewalld:
-      service: "{{ item[0] }}"
-      permanent: yes
-      state: enabled
-      immediate: yes
-      zone: "{{ item[1] }}"
-    loop: "{{ ['http', 'https'] | product(['public', 'Campus', 'Bastions']) | list}}"
   - name: "Create /var/www/ if it doesn't exist"
     file:
       path: "/var/www/"
