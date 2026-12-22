@@ -78,4 +78,17 @@
       owner: "{{ deploy_user }}"
       group: "{{ deploy_user }}"
       mode: '0644'
+  # .bashrc is not read by non-interactive sudo (e.g. Ansible become), so set the umask in sudo too.
+  # umask_override is needed or sudo unions this with the invoking user's (possibly stricter) umask.
+  - name: Use umask 0027 for sudo sessions running as the deploy user
+    copy:
+      dest: "/etc/sudoers.d/90-{{ deploy_user }}-umask"
+      content: |
+        Defaults>{{ deploy_user }} umask=0027
+        Defaults>{{ deploy_user }} umask_override
+      owner: root
+      group: root
+      mode: '0440'
+      validate: /usr/sbin/visudo -cf %s
+    when: deploy_user != None
   become: true
