@@ -69,7 +69,7 @@
       name: "httpd_setrlimit"
       state: "on"
       persistent: true
-  - name: Set umask in .bashrc
+  - name: Set umask in .bashrc..
     lineinfile:
       path: "/home/{{ deploy_user }}/.bashrc"
       regexp: '^umask'
